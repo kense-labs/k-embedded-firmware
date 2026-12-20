@@ -1,6 +1,6 @@
 # k-embedded-firmware
 
-K1156 · 固件版本清单 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1156 · 固件版本清单 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 固件版本清单读取器，校验主次修订号非负并强制防回滚安全计数不低于硬件熔丝最低版本。
 
@@ -11,7 +11,7 @@ K1156 · 固件版本清单 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import embedded_firmware;`：
 
 ```sh
-k add kense-labs/k-embedded-firmware --version "^0.1.0"
+k add kense-labs/k-embedded-firmware --version "^0.1.1"
 k lock
 k audit
 ```
