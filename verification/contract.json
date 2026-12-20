@@ -1,0 +1,8 @@
+{
+  "scope": "固件版本清单读取器，校验主次修订号非负并强制防回滚安全计数不低于硬件熔丝最低版本。",
+  "domain": "主次版本与安全计数器跨防回滚阈值共 36 组固件清单校验。",
+  "mutant": [
+    "    if sec_counter < min_fuse_counter {",
+    "    if sec_counter <= min_fuse_counter {"
+  ]
+}
