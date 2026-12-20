@@ -1,7 +1,7 @@
 namespace embedded_firmware;
 
 import std;
-import .internal.core;
+import .internal.embedded_firmware_core;
 
 struct FirmwareVersion {
     ok:          bool = false,
@@ -17,7 +17,7 @@ fn firmware_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn read_version(maj: i64, min: i64, pat: i64, sec_counter: i64, min_fuse_counter: i64) -> FirmwareVersion {
-    if !core::semver_ok(maj, min, pat) || sec_counter < 0 || min_fuse_counter < 0 {
+    if !embedded_firmware_core::semver_ok(maj, min, pat) || sec_counter < 0 || min_fuse_counter < 0 {
         return FirmwareVersion { ok: false, rc: 1, .. };
     }
     if sec_counter < min_fuse_counter {

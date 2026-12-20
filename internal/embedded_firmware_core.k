@@ -1,4 +1,4 @@
-namespace core;
+namespace embedded_firmware_core;
 
 import std;
 
