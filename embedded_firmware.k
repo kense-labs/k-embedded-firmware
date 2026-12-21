@@ -10,13 +10,13 @@ struct FirmwareVersion {
     sec_counter: i64  = 0,
 }
 
-fn firmware_diagnostic(rc: i64) -> const u8[:] {
+inline fn firmware_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid firmware version tuple or negative fuse counter"; }
     return "anti-rollback violation: firmware security counter below hardware fuse";
 }
 
-fn read_version(maj: i64, min: i64, pat: i64, sec_counter: i64, min_fuse_counter: i64) -> FirmwareVersion {
+inline fn read_version(maj: i64, min: i64, pat: i64, sec_counter: i64, min_fuse_counter: i64) -> FirmwareVersion {
     if !embedded_firmware_core::semver_ok(maj, min, pat) || sec_counter < 0 || min_fuse_counter < 0 {
         return FirmwareVersion { ok: false, rc: 1, .. };
     }
